@@ -1,6 +1,7 @@
 package com.klef.sdb.service;
 
 import java.util.List;
+import com.klef.sdb.dto.EventResponse;
 import com.klef.sdb.dto.LoginRequest;
 import com.klef.sdb.dto.UserRequest;
 import com.klef.sdb.dto.UserResponse;
@@ -12,4 +13,5 @@ public interface UserService {
 	UserResponse updateUser(Long id, UserRequest request);
 	void deleteUser(Long id);
 	UserResponse userLogin(LoginRequest request);
+	List<EventResponse> displayAllEvents();
 }

@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.klef.sdb.dto.EventResponse;
 import com.klef.sdb.dto.LoginRequest;
 import com.klef.sdb.dto.UserRequest;
 import com.klef.sdb.dto.UserResponse;
@@ -65,5 +66,11 @@ public class UserController {
 	public ResponseEntity<UserResponse> UserLogin(@Valid @RequestBody LoginRequest request) {
 		UserResponse response = service.userLogin(request);
 		return ResponseEntity.ok(response);
+	}
+
+	@GetMapping("/allevents")
+	public ResponseEntity<List<EventResponse>> displayAllEvents() {
+		List<EventResponse> events = service.displayAllEvents();
+		return ResponseEntity.ok(events);
 	}
 }
