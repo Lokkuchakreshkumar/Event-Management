@@ -5,7 +5,9 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -23,6 +25,7 @@ import com.klef.sdb.service.UserService;
 
 import jakarta.validation.Valid;
 
+@CrossOrigin("*")
 @RestController
 @Validated
 @RequestMapping("/user")
@@ -36,26 +39,35 @@ public class UserController {
 		return "User Service Project";
 	}
 
+	@GetMapping("/test")
+	public String test() {
+		return "Test API Call";
+	}
+
 	@PostMapping("/add")
 	public ResponseEntity<UserResponse> saveUser(@Valid @RequestBody UserRequest request) {
 		return new ResponseEntity<>(service.saveUser(request), HttpStatus.CREATED);
 	}
 
+	@PreAuthorize("hasRole('ADMIN')")
 	@GetMapping("displayall")
 	public ResponseEntity<List<UserResponse>> getAllUsers() {
 		return ResponseEntity.ok(service.getAllUsers());
 	}
 
+	@PreAuthorize("hasAnyRole('ADMIN','USER','EVENT_MANAGER','MANAGER')")
 	@GetMapping("display/{id}")
 	public ResponseEntity<UserResponse> getUserById(@PathVariable Long id) {
 		return ResponseEntity.ok(service.getUserById(id));
 	}
 
+	@PreAuthorize("hasAnyRole('ADMIN','EVENT_MANAGER','MANAGER','USER')")
 	@PutMapping("update/{id}")
 	public ResponseEntity<UserResponse> updateUser(@PathVariable Long id, @Valid @RequestBody UserRequest request) {
 		return ResponseEntity.ok(service.updateUser(id, request));
 	}
 
+	@PreAuthorize("hasRole('ADMIN')")
 	@DeleteMapping("delete/{id}")
 	public ResponseEntity<String> deleteUser(@PathVariable Long id) {
 		service.deleteUser(id);
@@ -63,11 +75,12 @@ public class UserController {
 	}
 
 	@PostMapping("/login")
-	public ResponseEntity<UserResponse> UserLogin(@Valid @RequestBody LoginRequest request) {
+	public ResponseEntity<UserResponse> userLogin(@Valid @RequestBody LoginRequest request) {
 		UserResponse response = service.userLogin(request);
 		return ResponseEntity.ok(response);
 	}
 
+	@PreAuthorize("hasAnyRole('ADMIN','EVENT_MANAGER','MANAGER','USER')")
 	@GetMapping("/allevents")
 	public ResponseEntity<List<EventResponse>> displayAllEvents() {
 		List<EventResponse> events = service.displayAllEvents();
