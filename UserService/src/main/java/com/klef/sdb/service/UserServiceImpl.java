@@ -1,9 +1,14 @@
 package com.klef.sdb.service;
 
+import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
+import com.klef.sdb.client.EventClient;
+import com.klef.sdb.dto.EventResponse;
 import com.klef.sdb.dto.LoginRequest;
 import com.klef.sdb.dto.UserRequest;
 import com.klef.sdb.dto.UserResponse;
@@ -11,10 +16,15 @@ import com.klef.sdb.entity.User;
 import com.klef.sdb.exception.ResourceNotFoundException;
 import com.klef.sdb.repository.UserRepository;
 
+import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;
+import lombok.RequiredArgsConstructor;
+
 @Service
+@RequiredArgsConstructor
 public class UserServiceImpl implements UserService {
 	@Autowired
 	private UserRepository repository;
+	private final EventClient eventClient;
 
 	@Override
 	public UserResponse saveUser(UserRequest request) {
@@ -84,5 +94,21 @@ public class UserServiceImpl implements UserService {
 				.contact(user.getContact())
 				.role(user.getRole())
 				.build();
+	}
+
+	@Override
+	@CircuitBreaker(name = "EventService", fallbackMethod = "EventServiceFallback")
+	public List<EventResponse> displayAllEvents() {
+		List<EventResponse> events = eventClient.getAllEvents();
+		System.out.println(events);
+		return events;
+	}
+
+	public List<EventResponse> EventServiceFallback(Throwable throwable) {
+		System.out.println("=====================");
+		System.out.println("Event Service is unavailable");
+		System.out.println("Circuit Breaker Fallback executed");
+		System.out.println("=====================");
+		return Collections.emptyList();
 	}
 }
