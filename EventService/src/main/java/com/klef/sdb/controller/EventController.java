@@ -1,0 +1,67 @@
+package com.klef.sdb.controller;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.klef.sdb.dto.EventRequest;
+import com.klef.sdb.dto.EventResponse;
+import com.klef.sdb.service.EventService;
+
+import jakarta.validation.Valid;
+
+@RestController
+@Validated
+@RequestMapping("/event")
+public class EventController {
+
+	@Autowired
+	private EventService service;
+
+	@GetMapping("/")
+	public String home() {
+		return "Event Service Project";
+	}
+
+	@PostMapping("/add")
+	public ResponseEntity<EventResponse> saveEvent(@Valid @RequestBody EventRequest request) {
+		return new ResponseEntity<>(service.saveEvent(request), HttpStatus.CREATED);
+	}
+
+	@GetMapping("displayall")
+	public ResponseEntity<List<EventResponse>> getAllEvents() {
+		return ResponseEntity.ok(service.getAllEvents());
+	}
+
+	@GetMapping("display/{id}")
+	public ResponseEntity<EventResponse> getEventById(@PathVariable Long id) {
+		return ResponseEntity.ok(service.getEventById(id));
+	}
+
+	@GetMapping("displaybycategory/{category}")
+	public ResponseEntity<List<EventResponse>> getEventsByCategory(@PathVariable String category) {
+		return ResponseEntity.ok(service.getEventsByCategory(category));
+	}
+
+	@PutMapping("update/{id}")
+	public ResponseEntity<EventResponse> updateEvent(@PathVariable Long id, @Valid @RequestBody EventRequest request) {
+		return ResponseEntity.ok(service.updateEvent(id, request));
+	}
+
+	@DeleteMapping("delete/{id}")
+	public ResponseEntity<String> deleteEvent(@PathVariable Long id) {
+		service.deleteEvent(id);
+		return ResponseEntity.ok("Event deleted successfully.");
+	}
+}
