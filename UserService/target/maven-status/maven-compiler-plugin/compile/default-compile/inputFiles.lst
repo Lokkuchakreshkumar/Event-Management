@@ -1,4 +1,5 @@
 c:\SOA\SDPWORKSPACE\UserService\src\main\java\com\klef\sdb\client\EventClient.java
+c:\SOA\SDPWORKSPACE\UserService\src\main\java\com\klef\sdb\configuration\SecurityConfig.java
 c:\SOA\SDPWORKSPACE\UserService\src\main\java\com\klef\sdb\configuration\SwaggerConfig.java
 c:\SOA\SDPWORKSPACE\UserService\src\main\java\com\klef\sdb\controller\UserController.java
 c:\SOA\SDPWORKSPACE\UserService\src\main\java\com\klef\sdb\dto\EventResponse.java
@@ -8,7 +9,10 @@ c:\SOA\SDPWORKSPACE\UserService\src\main\java\com\klef\sdb\dto\UserResponse.java
 c:\SOA\SDPWORKSPACE\UserService\src\main\java\com\klef\sdb\entity\User.java
 c:\SOA\SDPWORKSPACE\UserService\src\main\java\com\klef\sdb\exception\GlobalExceptionHandler.java
 c:\SOA\SDPWORKSPACE\UserService\src\main\java\com\klef\sdb\exception\ResourceNotFoundException.java
+c:\SOA\SDPWORKSPACE\UserService\src\main\java\com\klef\sdb\exception\UnauthorizedException.java
 c:\SOA\SDPWORKSPACE\UserService\src\main\java\com\klef\sdb\repository\UserRepository.java
+c:\SOA\SDPWORKSPACE\UserService\src\main\java\com\klef\sdb\security\JwtFilter.java
+c:\SOA\SDPWORKSPACE\UserService\src\main\java\com\klef\sdb\security\JwtUtil.java
 c:\SOA\SDPWORKSPACE\UserService\src\main\java\com\klef\sdb\service\UserService.java
 c:\SOA\SDPWORKSPACE\UserService\src\main\java\com\klef\sdb\service\UserServiceImpl.java
 c:\SOA\SDPWORKSPACE\UserService\src\main\java\com\klef\sdb\UserServiceApplication.java
