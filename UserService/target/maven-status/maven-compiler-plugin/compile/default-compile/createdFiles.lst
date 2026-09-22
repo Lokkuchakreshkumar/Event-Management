@@ -3,12 +3,16 @@ com\klef\sdb\dto\EventResponse.class
 com\klef\sdb\entity\User.class
 com\klef\sdb\repository\UserRepository.class
 com\klef\sdb\dto\EventResponse$EventResponseBuilder.class
+com\klef\sdb\configuration\SecurityConfig.class
 com\klef\sdb\dto\LoginRequest.class
 com\klef\sdb\dto\UserResponse.class
+com\klef\sdb\security\JwtUtil.class
+com\klef\sdb\exception\UnauthorizedException.class
 com\klef\sdb\configuration\SwaggerConfig.class
 com\klef\sdb\dto\UserResponse$UserResponseBuilder.class
 com\klef\sdb\client\EventClient.class
 com\klef\sdb\dto\UserRequest.class
+com\klef\sdb\security\JwtFilter.class
 com\klef\sdb\UserServiceApplication.class
 com\klef\sdb\entity\User$UserBuilder.class
 com\klef\sdb\service\UserServiceImpl.class

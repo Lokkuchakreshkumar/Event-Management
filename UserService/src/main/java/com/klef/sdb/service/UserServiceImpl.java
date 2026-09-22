@@ -5,6 +5,10 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import com.klef.sdb.client.EventClient;
@@ -14,7 +18,9 @@ import com.klef.sdb.dto.UserRequest;
 import com.klef.sdb.dto.UserResponse;
 import com.klef.sdb.entity.User;
 import com.klef.sdb.exception.ResourceNotFoundException;
+import com.klef.sdb.exception.UnauthorizedException;
 import com.klef.sdb.repository.UserRepository;
+import com.klef.sdb.security.JwtUtil;
 
 import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;
 import lombok.RequiredArgsConstructor;
@@ -22,16 +28,20 @@ import lombok.RequiredArgsConstructor;
 @Service
 @RequiredArgsConstructor
 public class UserServiceImpl implements UserService {
+
 	@Autowired
 	private UserRepository repository;
+
 	private final EventClient eventClient;
+	private final PasswordEncoder passwordEncoder;
+	private final JwtUtil jwtUtil;
 
 	@Override
 	public UserResponse saveUser(UserRequest request) {
 		User user = User.builder()
 				.name(request.getName())
 				.email(request.getEmail())
-				.password(request.getPassword())
+				.password(passwordEncoder.encode(request.getPassword()))
 				.contact(request.getContact())
 				.role(request.getRole())
 				.build();
@@ -62,7 +72,9 @@ public class UserServiceImpl implements UserService {
 
 		user.setName(request.getName());
 		user.setEmail(request.getEmail());
-		user.setPassword(request.getPassword());
+		if (request.getPassword() != null && !request.getPassword().isBlank()) {
+			user.setPassword(passwordEncoder.encode(request.getPassword()));
+		}
 		user.setContact(request.getContact());
 		user.setRole(request.getRole());
 
@@ -79,11 +91,31 @@ public class UserServiceImpl implements UserService {
 
 	@Override
 	public UserResponse userLogin(LoginRequest request) {
-		User user = repository.findByEmailAndPassword(request.getEmail(), request.getPassword()).orElse(null);
-		if (user == null) {
-			return null;
+		User user = repository.findByEmail(request.getEmail())
+				.filter(foundUser -> passwordEncoder.matches(request.getPassword(), foundUser.getPassword()))
+				.orElseThrow(() -> new UnauthorizedException("Invalid Email or Password"));
+
+		UserDetails userDetails = loadUserByUsername(user.getEmail());
+		String token = jwtUtil.generateToken(userDetails);
+
+		return mapToResponseWithToken(user, token);
+	}
+
+	@Override
+	public UserDetails loadUserByUsername(String username) {
+		User user = repository.findByEmail(username)
+				.orElseThrow(() -> new UsernameNotFoundException("User not found with email: " + username));
+
+		String roleStr = user.getRole() != null ? user.getRole().trim().toUpperCase() : "USER";
+		if (!roleStr.startsWith("ROLE_")) {
+			roleStr = "ROLE_" + roleStr;
 		}
-		return mapToResponse(user);
+
+		return org.springframework.security.core.userdetails.User
+				.withUsername(user.getEmail())
+				.password(user.getPassword())
+				.authorities(new SimpleGrantedAuthority(roleStr))
+				.build();
 	}
 
 	private UserResponse mapToResponse(User user) {
@@ -93,6 +125,17 @@ public class UserServiceImpl implements UserService {
 				.email(user.getEmail())
 				.contact(user.getContact())
 				.role(user.getRole())
+				.build();
+	}
+
+	private UserResponse mapToResponseWithToken(User user, String token) {
+		return UserResponse.builder()
+				.id(user.getId())
+				.name(user.getName())
+				.email(user.getEmail())
+				.contact(user.getContact())
+				.role(user.getRole())
+				.token(token)
 				.build();
 	}
 

@@ -1,6 +1,7 @@
 package com.klef.sdb.service;
 
 import java.util.List;
+import org.springframework.security.core.userdetails.UserDetails;
 import com.klef.sdb.dto.EventResponse;
 import com.klef.sdb.dto.LoginRequest;
 import com.klef.sdb.dto.UserRequest;
@@ -14,4 +15,5 @@ public interface UserService {
 	void deleteUser(Long id);
 	UserResponse userLogin(LoginRequest request);
 	List<EventResponse> displayAllEvents();
+	UserDetails loadUserByUsername(String username);
 }
