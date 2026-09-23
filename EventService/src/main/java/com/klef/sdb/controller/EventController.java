@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.klef.sdb.dto.EventRequest;
@@ -29,7 +30,7 @@ public class EventController {
 	@Autowired
 	private EventService service;
 
-	@GetMapping("/")
+	@GetMapping({"", "/"})
 	public String home() {
 		return "Event Service Project";
 	}
@@ -66,12 +67,22 @@ public class EventController {
 	}
 
 	@PutMapping("book-seats/{id}")
-	public ResponseEntity<EventResponse> bookSeats(@PathVariable Long id, @org.springframework.web.bind.annotation.RequestParam("count") int count) {
+	public ResponseEntity<EventResponse> bookSeats(@PathVariable Long id, @RequestParam int count) {
+		return ResponseEntity.ok(service.bookSeats(id, count));
+	}
+
+
+	@PutMapping("book-seats/{id}/{count}")
+	public ResponseEntity<EventResponse> bookSeatsByPath(@PathVariable Long id, @PathVariable int count) {
 		return ResponseEntity.ok(service.bookSeats(id, count));
 	}
 
 	@PutMapping("release-seats/{id}")
-	public ResponseEntity<EventResponse> releaseSeats(@PathVariable Long id, @org.springframework.web.bind.annotation.RequestParam("count") int count) {
+	public ResponseEntity<EventResponse> releaseSeats(@PathVariable Long id, @RequestParam int count) {
+		return ResponseEntity.ok(service.releaseSeats(id, count));
+	}
+	@PutMapping("release-seats/{id}/{count}")
+	public ResponseEntity<EventResponse> releaseSeatsByPath(@PathVariable Long id, @PathVariable int count) {
 		return ResponseEntity.ok(service.releaseSeats(id, count));
 	}
 }
