@@ -70,19 +70,8 @@ public class EventController {
 	public ResponseEntity<EventResponse> bookSeats(@PathVariable Long id, @RequestParam int count) {
 		return ResponseEntity.ok(service.bookSeats(id, count));
 	}
-
-
-	@PutMapping("book-seats/{id}/{count}")
-	public ResponseEntity<EventResponse> bookSeatsByPath(@PathVariable Long id, @PathVariable int count) {
-		return ResponseEntity.ok(service.bookSeats(id, count));
-	}
-
 	@PutMapping("release-seats/{id}")
 	public ResponseEntity<EventResponse> releaseSeats(@PathVariable Long id, @RequestParam int count) {
-		return ResponseEntity.ok(service.releaseSeats(id, count));
-	}
-	@PutMapping("release-seats/{id}/{count}")
-	public ResponseEntity<EventResponse> releaseSeatsByPath(@PathVariable Long id, @PathVariable int count) {
 		return ResponseEntity.ok(service.releaseSeats(id, count));
 	}
 }
