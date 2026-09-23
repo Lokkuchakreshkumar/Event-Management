@@ -30,7 +30,7 @@ public class EventController {
 	@Autowired
 	private EventService service;
 
-	@GetMapping({"", "/"})
+	@GetMapping("/")
 	public String home() {
 		return "Event Service Project";
 	}
