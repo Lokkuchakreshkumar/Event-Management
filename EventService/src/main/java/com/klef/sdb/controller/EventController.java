@@ -64,4 +64,14 @@ public class EventController {
 		service.deleteEvent(id);
 		return ResponseEntity.ok("Event deleted successfully.");
 	}
+
+	@PutMapping("book-seats/{id}")
+	public ResponseEntity<EventResponse> bookSeats(@PathVariable Long id, @org.springframework.web.bind.annotation.RequestParam("count") int count) {
+		return ResponseEntity.ok(service.bookSeats(id, count));
+	}
+
+	@PutMapping("release-seats/{id}")
+	public ResponseEntity<EventResponse> releaseSeats(@PathVariable Long id, @org.springframework.web.bind.annotation.RequestParam("count") int count) {
+		return ResponseEntity.ok(service.releaseSeats(id, count));
+	}
 }

@@ -46,7 +46,10 @@ public class Event {
 	private Double price;
 
 	@Column(nullable = false)
-	private int quantity;
+	private int totalSeats;
+
+	@Column(nullable = false)
+	private int availableSeats;
 
 	@CreationTimestamp
 	@Column(name = "created_at", updatable = false)
