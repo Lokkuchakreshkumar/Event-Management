@@ -25,6 +25,6 @@ public class EventRequest {
 	@Positive(message = "Price must be positive")
 	private Double price;
 
-	@PositiveOrZero(message = "Quantity should be zero or positive")
-	private int quantity;
+	@Positive(message = "Total seats must be positive")
+	private int totalSeats;
 }

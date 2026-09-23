@@ -19,7 +19,8 @@ public class EventResponse {
 	private String venue;
 	private String date;
 	private Double price;
-	private int quantity;
+	private int totalSeats;
+	private int availableSeats;
 	private LocalDateTime createdAt;
 	private LocalDateTime updatedAt;
 }

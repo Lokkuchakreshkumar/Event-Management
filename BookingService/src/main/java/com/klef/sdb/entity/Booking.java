@@ -39,6 +39,9 @@ public class Booking {
 	@Column(nullable = false)
 	private Double totalAmount;
 
+	@Column(nullable = false)
+	private String status;
+
 	@CreationTimestamp
 	@Column(name = "created_at", updatable = false)
 	private LocalDateTime createdAt;

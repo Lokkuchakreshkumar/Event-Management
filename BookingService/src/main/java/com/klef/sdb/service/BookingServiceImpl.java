@@ -21,7 +21,8 @@ public class BookingServiceImpl implements BookingService {
 				.userId(request.getUserId())
 				.eventId(request.getEventId())
 				.quantity(request.getQuantity())
-				.totalAmount(request.getTotalAmount())
+				.totalAmount(request.getTotalAmount() != null ? request.getTotalAmount() : 0.0)
+				.status("CONFIRMED")
 				.build();
 
 		Booking savedBooking = repository.save(booking);
@@ -51,7 +52,9 @@ public class BookingServiceImpl implements BookingService {
 		booking.setUserId(request.getUserId());
 		booking.setEventId(request.getEventId());
 		booking.setQuantity(request.getQuantity());
-		booking.setTotalAmount(request.getTotalAmount());
+		if (request.getTotalAmount() != null) {
+			booking.setTotalAmount(request.getTotalAmount());
+		}
 
 		Booking updatedBooking = repository.save(booking);
 		return mapToResponse(updatedBooking);
@@ -79,6 +82,7 @@ public class BookingServiceImpl implements BookingService {
 				.eventId(booking.getEventId())
 				.quantity(booking.getQuantity())
 				.totalAmount(booking.getTotalAmount())
+				.status(booking.getStatus())
 				.createdAt(booking.getCreatedAt())
 				.updatedAt(booking.getUpdatedAt())
 				.build();

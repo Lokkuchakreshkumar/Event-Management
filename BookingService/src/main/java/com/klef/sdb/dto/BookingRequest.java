@@ -15,7 +15,5 @@ public class BookingRequest {
 	@Positive(message = "Quantity must be positive")
 	private int quantity;
 
-	@NotNull(message = "Total amount is required")
-	@Positive(message = "Total amount must be positive")
 	private Double totalAmount;
 }

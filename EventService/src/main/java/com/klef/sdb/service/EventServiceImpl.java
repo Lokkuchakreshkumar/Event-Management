@@ -24,7 +24,8 @@ public class EventServiceImpl implements EventService {
 				.venue(request.getVenue())
 				.date(request.getDate())
 				.price(request.getPrice())
-				.quantity(request.getQuantity())
+				.totalSeats(request.getTotalSeats())
+				.availableSeats(request.getTotalSeats())
 				.build();
 
 		Event savedEvent = repository.save(event);
@@ -73,7 +74,12 @@ public class EventServiceImpl implements EventService {
 		event.setVenue(request.getVenue());
 		event.setDate(request.getDate());
 		event.setPrice(request.getPrice());
-		event.setQuantity(request.getQuantity());
+		int bookedSeats = event.getTotalSeats() - event.getAvailableSeats();
+		if (request.getTotalSeats() < bookedSeats) {
+			throw new IllegalArgumentException("Cannot reduce total seats to " + request.getTotalSeats() + " as " + bookedSeats + " seats are already booked.");
+		}
+		event.setAvailableSeats(request.getTotalSeats() - bookedSeats);
+		event.setTotalSeats(request.getTotalSeats());
 
 		Event updatedEvent = repository.save(event);
 		return mapToResponse(updatedEvent);
@@ -86,6 +92,37 @@ public class EventServiceImpl implements EventService {
 		repository.delete(event);
 	}
 
+	@Override
+	public EventResponse bookSeats(Long id, int count) {
+		if (count <= 0) {
+			throw new IllegalArgumentException("Requested seat count must be positive.");
+		}
+		Event event = repository.findById(id)
+				.orElseThrow(() -> new ResourceNotFoundException("Event not found with id : " + id));
+
+		if (event.getAvailableSeats() < count) {
+			throw new IllegalArgumentException("Booking rejected: Requested " + count + " seats, but only " + event.getAvailableSeats() + " seats are available.");
+		}
+
+		event.setAvailableSeats(event.getAvailableSeats() - count);
+		Event updatedEvent = repository.save(event);
+		return mapToResponse(updatedEvent);
+	}
+
+	@Override
+	public EventResponse releaseSeats(Long id, int count) {
+		if (count <= 0) {
+			throw new IllegalArgumentException("Released seat count must be positive.");
+		}
+		Event event = repository.findById(id)
+				.orElseThrow(() -> new ResourceNotFoundException("Event not found with id : " + id));
+
+		int newAvailable = Math.min(event.getTotalSeats(), event.getAvailableSeats() + count);
+		event.setAvailableSeats(newAvailable);
+		Event updatedEvent = repository.save(event);
+		return mapToResponse(updatedEvent);
+	}
+
 	private EventResponse mapToResponse(Event event) {
 		return EventResponse.builder()
 				.id(event.getId())
@@ -95,7 +132,8 @@ public class EventServiceImpl implements EventService {
 				.venue(event.getVenue())
 				.date(event.getDate())
 				.price(event.getPrice())
-				.quantity(event.getQuantity())
+				.totalSeats(event.getTotalSeats())
+				.availableSeats(event.getAvailableSeats())
 				.createdAt(event.getCreatedAt())
 				.updatedAt(event.getUpdatedAt())
 				.build();

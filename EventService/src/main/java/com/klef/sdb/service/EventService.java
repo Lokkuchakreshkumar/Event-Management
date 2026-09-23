@@ -12,4 +12,6 @@ public interface EventService {
 	List<EventResponse> getEventsByVenue(String venue);
 	EventResponse updateEvent(Long id, EventRequest request);
 	void deleteEvent(Long id);
+	EventResponse bookSeats(Long id, int count);
+	EventResponse releaseSeats(Long id, int count);
 }
