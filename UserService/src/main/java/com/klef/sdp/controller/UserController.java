@@ -39,10 +39,10 @@ public class UserController {
 		return "User Service Project";
 	}
 
-	@GetMapping("/test")
-	public String test() {
-		return "Test API Call";
-	}
+	// @GetMapping("/test")
+// 	public String test() {
+// 		return "Test API Call";
+// 	}
 
 	@PostMapping("/add")
 	public ResponseEntity<UserResponse> saveUser(@Valid @RequestBody UserRequest request) {
