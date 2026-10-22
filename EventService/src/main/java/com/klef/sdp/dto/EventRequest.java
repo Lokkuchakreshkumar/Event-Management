@@ -1,12 +1,15 @@
 package com.klef.sdp.dto;
 
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
-import jakarta.validation.constraints.PositiveOrZero;
 import lombok.Data;
 
 @Data
 public class EventRequest {
+	@NotNull(message = "Event Manager ID is required")
+	private Long eventManagerId;
+
 	@NotBlank(message = "Name is required")
 	private String name;
 
@@ -19,8 +22,13 @@ public class EventRequest {
 	@NotBlank(message = "Venue is required")
 	private String venue;
 
-	@NotBlank(message = "Date is required")
 	private String date;
+
+	@NotBlank(message = "Start date is required")
+	private String startDate;
+
+	@NotBlank(message = "End date is required")
+	private String endDate;
 
 	@Positive(message = "Price must be positive")
 	private Double price;

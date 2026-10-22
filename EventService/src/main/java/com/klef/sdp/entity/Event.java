@@ -27,6 +27,9 @@ public class Event {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 
+	@Column(name = "event_manager_id", nullable = false)
+	private Long eventManagerId;
+
 	@Column(nullable = false)
 	private String name;
 
@@ -42,18 +45,24 @@ public class Event {
 	@Column(nullable = false)
 	private String date;
 
+	@Column(name = "start_date")
+	private String startDate;
+
+	@Column(name = "end_date")
+	private String endDate;
+
 	@Column(nullable = false)
 	private Double price;
 
-	@Column(nullable = false)
+	@Column(name = "total_seats", nullable = false)
 	private int totalSeats;
 
-	@Column(nullable = false)
+	@Column(name = "available_seats", nullable = false)
 	private int availableSeats;
 
 	@CreationTimestamp
 	@Column(name = "created_at", updatable = false)
-	private LocalDateTime createdAt;                                                                                                                                                                                                                                                                                                                                                                                                                                                                       
+	private LocalDateTime createdAt;
 
 	@UpdateTimestamp
 	@Column(name = "updated_at")
