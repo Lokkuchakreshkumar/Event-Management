@@ -1,4 +1,3 @@
-
 package com.klef.sdp.service;
 
 import java.util.Collections;
@@ -12,7 +11,10 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import com.klef.sdp.client.BookingClient;
 import com.klef.sdp.client.EventClient;
+import com.klef.sdp.dto.BookingRequest;
+import com.klef.sdp.dto.BookingResponse;
 import com.klef.sdp.dto.EventResponse;
 import com.klef.sdp.dto.LoginRequest;
 import com.klef.sdp.dto.UserRequest;
@@ -34,6 +36,7 @@ public class UserServiceImpl implements UserService {
 	private UserRepository repository;
 
 	private final EventClient eventClient;
+	private final BookingClient bookingClient;
 	private final PasswordEncoder passwordEncoder;
 	private final JwtUtil jwtUtil;
 
@@ -155,5 +158,30 @@ public class UserServiceImpl implements UserService {
 		System.out.println("Circuit Breaker Fallback executed");
 		System.out.println("=====================");
 		return Collections.emptyList();
+	}
+
+	@Override
+	public List<BookingResponse> getBookingsByUserId(Long userId) {
+		return bookingClient.getBookingsByUserId(userId);
+	}
+
+	@Override
+	public BookingResponse getBookingById(Long id) {
+		return bookingClient.getBookingById(id);
+	}
+
+	@Override
+	public List<BookingResponse> getAllBookings() {
+		return bookingClient.getAllBookings();
+	}
+
+	@Override
+	public BookingResponse updateBooking(Long id, BookingRequest request) {
+		return bookingClient.updateBooking(id, request);
+	}
+
+	@Override
+	public String cancelBooking(Long id) {
+		return bookingClient.cancelBooking(id);
 	}
 }

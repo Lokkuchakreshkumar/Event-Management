@@ -3,6 +3,8 @@ package com.klef.sdp.service;
 import java.util.List;
 import org.springframework.security.core.userdetails.UserDetails;
 
+import com.klef.sdp.dto.BookingRequest;
+import com.klef.sdp.dto.BookingResponse;
 import com.klef.sdp.dto.EventResponse;
 import com.klef.sdp.dto.LoginRequest;
 import com.klef.sdp.dto.UserRequest;
@@ -17,4 +19,11 @@ public interface UserService {
 	UserResponse userLogin(LoginRequest request);
 	List<EventResponse> displayAllEvents();
 	UserDetails loadUserByUsername(String username);
+
+	// Booking operations for User & Admin
+	List<BookingResponse> getBookingsByUserId(Long userId);
+	BookingResponse getBookingById(Long id);
+	List<BookingResponse> getAllBookings();
+	BookingResponse updateBooking(Long id, BookingRequest request);
+	String cancelBooking(Long id);
 }

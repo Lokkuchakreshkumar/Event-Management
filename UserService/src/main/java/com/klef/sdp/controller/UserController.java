@@ -17,6 +17,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.klef.sdp.dto.BookingRequest;
+import com.klef.sdp.dto.BookingResponse;
 import com.klef.sdp.dto.EventResponse;
 import com.klef.sdp.dto.LoginRequest;
 import com.klef.sdp.dto.UserRequest;
@@ -38,11 +40,6 @@ public class UserController {
 	public String home() {
 		return "User Service Project";
 	}
-
-	// @GetMapping("/test")
-// 	public String test() {
-// 		return "Test API Call";
-// 	}
 
 	@PostMapping("/add")
 	public ResponseEntity<UserResponse> saveUser(@Valid @RequestBody UserRequest request) {
@@ -85,5 +82,37 @@ public class UserController {
 	public ResponseEntity<List<EventResponse>> displayAllEvents() {
 		List<EventResponse> events = service.displayAllEvents();
 		return ResponseEntity.ok(events);
+	}
+
+	// ----------------- Booking Management Endpoints -----------------
+
+	@PreAuthorize("hasAnyRole('ADMIN','USER','EVENT_MANAGER','MANAGER')")
+	@GetMapping("/mybookings/{userId}")
+	public ResponseEntity<List<BookingResponse>> getBookingsByUserId(@PathVariable Long userId) {
+		return ResponseEntity.ok(service.getBookingsByUserId(userId));
+	}
+
+	@PreAuthorize("hasAnyRole('ADMIN','USER','EVENT_MANAGER','MANAGER')")
+	@GetMapping("/booking/{id}")
+	public ResponseEntity<BookingResponse> getBookingById(@PathVariable Long id) {
+		return ResponseEntity.ok(service.getBookingById(id));
+	}
+
+	@PreAuthorize("hasRole('ADMIN')")
+	@GetMapping("/allbookings")
+	public ResponseEntity<List<BookingResponse>> getAllBookings() {
+		return ResponseEntity.ok(service.getAllBookings());
+	}
+
+	@PreAuthorize("hasAnyRole('ADMIN','USER')")
+	@PutMapping("/updatebooking/{id}")
+	public ResponseEntity<BookingResponse> updateBooking(@PathVariable Long id, @Valid @RequestBody BookingRequest request) {
+		return ResponseEntity.ok(service.updateBooking(id, request));
+	}
+
+	@PreAuthorize("hasAnyRole('ADMIN','USER')")
+	@PutMapping("/cancelbooking/{id}")
+	public ResponseEntity<String> cancelBooking(@PathVariable Long id) {
+		return ResponseEntity.ok(service.cancelBooking(id));
 	}
 }
