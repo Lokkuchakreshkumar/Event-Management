@@ -42,6 +42,9 @@ public class Booking {
 	@Column(nullable = false)
 	private String status;
 
+	@Column(name = "hold_expires_at")
+	private LocalDateTime holdExpiresAt;
+
 	@CreationTimestamp
 	@Column(name = "created_at", updatable = false)
 	private LocalDateTime createdAt;

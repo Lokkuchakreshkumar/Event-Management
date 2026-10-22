@@ -18,6 +18,7 @@ public class BookingResponse {
 	private int quantity;
 	private Double totalAmount;
 	private String status;
+	private LocalDateTime holdExpiresAt;
 	private LocalDateTime createdAt;
 	private LocalDateTime updatedAt;
 }

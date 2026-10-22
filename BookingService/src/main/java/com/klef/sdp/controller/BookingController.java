@@ -35,6 +35,26 @@ public class BookingController {
 		return "Booking Service Project";
 	}
 
+	// 1. Hold tickets with a 10-minute expiration window
+	@PostMapping("/hold")
+	public ResponseEntity<BookingResponse> holdTickets(@Valid @RequestBody BookingRequest request) {
+		return new ResponseEntity<>(service.holdTickets(request), HttpStatus.CREATED);
+	}
+
+	// 2. Confirm booking after payment success
+	@PutMapping("/confirm/{id}")
+	public ResponseEntity<BookingResponse> confirmBooking(@PathVariable Long id) {
+		return ResponseEntity.ok(service.confirmBooking(id));
+	}
+
+	// 3. Cancel hold and immediately release seats back to inventory
+	@PutMapping("/cancel/{id}")
+	public ResponseEntity<String> cancelHold(@PathVariable Long id) {
+		service.cancelHold(id);
+		return ResponseEntity.ok("Booking hold cancelled and seats released successfully.");
+	}
+
+	// Direct Booking (Hold + Immediate Confirmation)
 	@PostMapping("/add")
 	public ResponseEntity<BookingResponse> saveBooking(@Valid @RequestBody BookingRequest request) {
 		return new ResponseEntity<>(service.saveBooking(request), HttpStatus.CREATED);
