@@ -30,35 +30,35 @@ public class PaymentServiceImpl implements PaymentService {
 	@Override
 	@Transactional
 	public PaymentResponse processPayment(PaymentRequest request) {
-		// 1. Prevent duplicate payment
+		// check if already paid
 		Optional<Payment> existing = repository.findByBookingId(request.getBookingId());
 		if (existing.isPresent() && "SUCCESS".equalsIgnoreCase(existing.get().getStatus())) {
 			throw new IllegalStateException("Payment has already been completed for booking ID: " + request.getBookingId());
 		}
 
-		// 2. Fetch booking details via Feign (with JWT token relayed)
+		// fetch booking details
 		BookingResponse booking = bookingClient.getBookingById(request.getBookingId());
 		if (booking == null) {
 			throw new IllegalArgumentException("Booking not found with ID: " + request.getBookingId());
 		}
 
-		// 3. Verify status is HELD
+		// verify hold status
 		if (!"HELD".equalsIgnoreCase(booking.getStatus())) {
 			throw new IllegalStateException("Cannot pay for booking with status '" + booking.getStatus() + "'. Only 'HELD' bookings can be paid.");
 		}
 
-		// 4. Verify hold has not expired
+		// check if hold expired
 		if (booking.getHoldExpiresAt() != null && LocalDateTime.now().isAfter(booking.getHoldExpiresAt())) {
 			throw new IllegalStateException("Booking hold has expired. The tickets were released. Please select tickets again.");
 		}
 
-		// 5. Generate unique transaction reference
+		// generate transaction id
 		String txnId = "TXN_" + UUID.randomUUID().toString().replace("-", "").substring(0, 12).toUpperCase();
 
-		// 6. Confirm the booking in BookingService
+		// confirm booking
 		bookingClient.confirmBooking(booking.getId());
 
-		// 7. Record payment transaction
+		// save payment record
 		Payment payment = Payment.builder()
 				.bookingId(booking.getId())
 				.userId(booking.getUserId())

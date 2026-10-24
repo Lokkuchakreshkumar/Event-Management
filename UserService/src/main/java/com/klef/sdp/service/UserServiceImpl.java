@@ -144,7 +144,7 @@ public class UserServiceImpl implements UserService {
 				.build();
 	}
 
-	// ==================== Event Service Methods ====================
+	// event methods
 
 	@Override
 	@CircuitBreaker(name = "EventService", fallbackMethod = "EventServiceFallback")
@@ -187,7 +187,7 @@ public class UserServiceImpl implements UserService {
 		return eventClient.deleteEvent(id);
 	}
 
-	// ==================== Booking Service Methods ====================
+	// booking methods
 
 	@Override
 	public List<BookingResponse> getBookingsByUserId(Long userId) {

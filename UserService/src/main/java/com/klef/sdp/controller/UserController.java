@@ -78,7 +78,7 @@ public class UserController {
 		return ResponseEntity.ok(response);
 	}
 
-	// ==================== Event Management Endpoints ====================
+	// Event endpoints
 
 	@PreAuthorize("hasAnyRole('ADMIN','EVENT_MANAGER','MANAGER','USER')")
 	@GetMapping("/allevents")
@@ -117,7 +117,7 @@ public class UserController {
 		return ResponseEntity.ok(service.deleteEvent(id));
 	}
 
-	// ==================== Booking Management Endpoints ====================
+	// Booking endpoints
 
 	@PreAuthorize("hasAnyRole('ADMIN','USER','EVENT_MANAGER','MANAGER')")
 	@GetMapping("/mybookings/{userId}")

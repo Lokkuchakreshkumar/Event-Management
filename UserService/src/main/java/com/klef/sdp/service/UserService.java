@@ -20,7 +20,7 @@ public interface UserService {
 	UserResponse userLogin(LoginRequest request);
 	UserDetails loadUserByUsername(String username);
 
-	// Event management via EventClient
+	// event methods
 	List<EventResponse> displayAllEvents();
 	EventResponse getEventById(Long id);
 	List<EventResponse> getEventsByCategory(String category);
@@ -28,7 +28,7 @@ public interface UserService {
 	EventResponse updateEvent(Long id, EventRequest request);
 	String deleteEvent(Long id);
 
-	// Booking management via BookingClient
+	// booking methods
 	List<BookingResponse> getBookingsByUserId(Long userId);
 	BookingResponse getBookingById(Long id);
 	List<BookingResponse> getAllBookings();

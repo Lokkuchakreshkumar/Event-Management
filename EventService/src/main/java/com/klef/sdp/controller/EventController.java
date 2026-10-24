@@ -66,25 +66,23 @@ public class EventController {
 		return ResponseEntity.ok("Event deleted successfully.");
 	}
 
-	// 1. Query parameter style: /event/book-seats/{id}?count=...
+	// book seats
 	@PutMapping("book-seats/{id}")
 	public ResponseEntity<EventResponse> bookSeats(@PathVariable Long id, @RequestParam int count) {
 		return ResponseEntity.ok(service.bookSeats(id, count));
 	}
 
-	// 2. Path variable style: /event/book-seats/{id}/{count}
 	@PutMapping("book-seats/{id}/{count}")
 	public ResponseEntity<EventResponse> bookSeatsByPath(@PathVariable Long id, @PathVariable int count) {
 		return ResponseEntity.ok(service.bookSeats(id, count));
 	}
 
-	// 1. Query parameter style: /event/release-seats/{id}?count=...
+	// release seats
 	@PutMapping("release-seats/{id}")
 	public ResponseEntity<EventResponse> releaseSeats(@PathVariable Long id, @RequestParam int count) {
 		return ResponseEntity.ok(service.releaseSeats(id, count));
 	}
 
-	// 2. Path variable style: /event/release-seats/{id}/{count}
 	@PutMapping("release-seats/{id}/{count}")
 	public ResponseEntity<EventResponse> releaseSeatsByPath(@PathVariable Long id, @PathVariable int count) {
 		return ResponseEntity.ok(service.releaseSeats(id, count));

@@ -39,17 +39,14 @@ public class JwtFilter extends OncePerRequestFilter {
 				|| path.startsWith("/v3/api-docs")
 				|| path.startsWith("/actuator");
 
-		// Public endpoints
 		if (isPublicEndpoint) {
 			chain.doFilter(request, response);
 			return;
 		}
 
-		// Read Authorization header
 		String header = request.getHeader("Authorization");
 		System.out.println("Authorization Header = " + header);
 
-		// Check Bearer token
 		if (header == null || !header.startsWith("Bearer ")) {
 			sendErrorResponse(response, 401, "Authorization header is missing or invalid");
 			return;
@@ -58,18 +55,14 @@ public class JwtFilter extends OncePerRequestFilter {
 		String token = header.substring(7).trim();
 
 		try {
-			// Extract username/email from token
 			String username = jwtUtil.extractUsername(token);
 			System.out.println("Username from JWT = " + username);
 
-			// Check whether authentication already exists
 			if (SecurityContextHolder.getContext().getAuthentication() == null) {
-				// Load user from database
 				UserDetails userDetails = service.loadUserByUsername(username);
 
-				// Validate JWT
+				// validate token
 				if (userDetails != null && jwtUtil.validateToken(token, userDetails)) {
-					// Create authentication object
 					UsernamePasswordAuthenticationToken authToken =
 							new UsernamePasswordAuthenticationToken(
 									userDetails,
@@ -77,10 +70,8 @@ public class JwtFilter extends OncePerRequestFilter {
 									userDetails.getAuthorities()
 							);
 
-					// Add request details
 					authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
 
-					// Store authentication
 					SecurityContextHolder.getContext().setAuthentication(authToken);
 					System.out.println("JWT validation successful");
 				} else {
@@ -93,7 +84,6 @@ public class JwtFilter extends OncePerRequestFilter {
 			return;
 		}
 
-		// Continue request
 		chain.doFilter(request, response);
 	}
 

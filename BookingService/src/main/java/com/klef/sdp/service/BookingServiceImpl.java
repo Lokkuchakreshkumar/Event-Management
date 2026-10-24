@@ -31,28 +31,28 @@ public class BookingServiceImpl implements BookingService {
 	@Autowired
 	private EventClient eventClient;
 
-	// 1. Temporary Seat Lock / Ticket Holding (10-minute TTL)
+	// hold tickets for 10 minutes
 	@Override
 	public BookingResponse holdTickets(BookingRequest request) {
-		// Validate User via FeignClient
+		// validate user
 		UserResponse user = userClient.getUserById(request.getUserId());
 		if (user == null) {
 			throw new IllegalArgumentException("User not found with id: " + request.getUserId());
 		}
 
-		// Validate Event via FeignClient
+		// validate event
 		EventResponse event = eventClient.getEventById(request.getEventId());
 		if (event == null) {
 			throw new IllegalArgumentException("Event not found with id: " + request.getEventId());
 		}
 
-		// Atomically deduct seats in EventService
+		// reserve seats
 		eventClient.bookSeats(event.getId(), request.getQuantity());
 
-		// Server-side automatic price calculation (Tamper-proof)
+		// calculate total price
 		double autoCalculatedTotal = event.getPrice() * request.getQuantity();
 
-		// Save booking in HELD status with 10-minute expiry
+		// save booking with 10 min hold
 		Booking booking = Booking.builder()
 				.userId(user.getId())
 				.eventId(event.getId())
@@ -66,7 +66,7 @@ public class BookingServiceImpl implements BookingService {
 		return mapToResponse(savedBooking);
 	}
 
-	// 2. Confirm Booking (Triggered on Payment Success)
+	// confirm booking after payment
 	@Override
 	public BookingResponse confirmBooking(Long bookingId) {
 		Booking booking = repository.findById(bookingId)
@@ -76,16 +76,16 @@ public class BookingServiceImpl implements BookingService {
 			throw new IllegalStateException("Cannot confirm booking. Current status is '" + booking.getStatus() + "'.");
 		}
 
-		// Check if the 10-minute hold window expired
+		// check if hold expired
 		if (booking.getHoldExpiresAt() != null && LocalDateTime.now().isAfter(booking.getHoldExpiresAt())) {
-			// Auto-release seats back to inventory
+			// release seats
 			eventClient.releaseSeats(booking.getEventId(), booking.getQuantity());
 			booking.setStatus("EXPIRED");
 			repository.save(booking);
 			throw new IllegalStateException("Booking hold has expired. The seats have been released.");
 		}
 
-		// Mark permanently confirmed
+		// update status to confirmed
 		booking.setStatus("CONFIRMED");
 		booking.setHoldExpiresAt(null);
 
@@ -93,14 +93,14 @@ public class BookingServiceImpl implements BookingService {
 		return mapToResponse(confirmed);
 	}
 
-	// 3. Cancel Hold (Triggered if user cancels checkout)
+	// cancel booking and release seats
 	@Override
 	public void cancelHold(Long bookingId) {
 		Booking booking = repository.findById(bookingId)
 				.orElseThrow(() -> new ResourceNotFoundException("Booking not found with id: " + bookingId));
 
 		if ("HELD".equalsIgnoreCase(booking.getStatus()) || "CONFIRMED".equalsIgnoreCase(booking.getStatus())) {
-			// Return seats to EventService
+			// release seats back to event
 			eventClient.releaseSeats(booking.getEventId(), booking.getQuantity());
 			booking.setStatus("CANCELLED");
 			booking.setHoldExpiresAt(null);
@@ -110,14 +110,14 @@ public class BookingServiceImpl implements BookingService {
 		}
 	}
 
-	// Direct Booking (Hold + Immediate Confirmation)
+	// direct booking
 	@Override
 	public BookingResponse saveBooking(BookingRequest request) {
 		BookingResponse held = holdTickets(request);
 		return confirmBooking(held.getId());
 	}
 
-	// 4. Background Scheduled Job: Auto-Release Expired Holds Every 60 Seconds
+	// auto release expired holds every 60 seconds
 	@Scheduled(fixedRate = 60000)
 	@Transactional
 	public void autoReleaseExpiredHolds() {
@@ -125,7 +125,7 @@ public class BookingServiceImpl implements BookingService {
 
 		for (Booking booking : expiredBookings) {
 			try {
-				// Release seats back to the Event inventory
+				// release seats back to event
 				eventClient.releaseSeats(booking.getEventId(), booking.getQuantity());
 				booking.setStatus("EXPIRED");
 				repository.save(booking);
@@ -161,7 +161,7 @@ public class BookingServiceImpl implements BookingService {
 		UserResponse user = userClient.getUserById(request.getUserId());
 		EventResponse event = eventClient.getEventById(request.getEventId());
 
-		// Adjust seats if quantity changed
+		// adjust seats if quantity changed
 		int diff = request.getQuantity() - booking.getQuantity();
 		if (diff > 0) {
 			eventClient.bookSeats(event.getId(), diff);
