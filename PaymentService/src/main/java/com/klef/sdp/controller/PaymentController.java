@@ -27,7 +27,7 @@ public class PaymentController {
 	@Autowired
 	private PaymentService service;
 
-	@GetMapping({"", "/"})
+	@GetMapping("/")
 	public String home() {
 		return "Payment Service Project";
 	}
