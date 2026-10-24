@@ -15,6 +15,7 @@ import com.klef.sdp.client.BookingClient;
 import com.klef.sdp.client.EventClient;
 import com.klef.sdp.dto.BookingRequest;
 import com.klef.sdp.dto.BookingResponse;
+import com.klef.sdp.dto.EventRequest;
 import com.klef.sdp.dto.EventResponse;
 import com.klef.sdp.dto.LoginRequest;
 import com.klef.sdp.dto.UserRequest;
@@ -143,9 +144,10 @@ public class UserServiceImpl implements UserService {
 				.build();
 	}
 
+	// ==================== Event Service Methods ====================
+
 	@Override
-	@CircuitBreaker(name = "EventService", 
-	fallbackMethod = "EventServiceFallback")
+	@CircuitBreaker(name = "EventService", fallbackMethod = "EventServiceFallback")
 	public List<EventResponse> displayAllEvents() {
 		List<EventResponse> events = eventClient.getAllEvents();
 		System.out.println(events);
@@ -159,6 +161,33 @@ public class UserServiceImpl implements UserService {
 		System.out.println("=====================");
 		return Collections.emptyList();
 	}
+
+	@Override
+	public EventResponse getEventById(Long id) {
+		return eventClient.getEventById(id);
+	}
+
+	@Override
+	public List<EventResponse> getEventsByCategory(String category) {
+		return eventClient.getEventsByCategory(category);
+	}
+
+	@Override
+	public EventResponse saveEvent(EventRequest request) {
+		return eventClient.saveEvent(request);
+	}
+
+	@Override
+	public EventResponse updateEvent(Long id, EventRequest request) {
+		return eventClient.updateEvent(id, request);
+	}
+
+	@Override
+	public String deleteEvent(Long id) {
+		return eventClient.deleteEvent(id);
+	}
+
+	// ==================== Booking Service Methods ====================
 
 	@Override
 	public List<BookingResponse> getBookingsByUserId(Long userId) {

@@ -12,7 +12,9 @@ import org.springframework.web.bind.annotation.RequestParam;
 import com.klef.sdp.dto.BookingRequest;
 import com.klef.sdp.dto.BookingResponse;
 
-@FeignClient(name = "BookingService")
+import com.klef.sdp.configuration.FeignConfig;
+
+@FeignClient(name = "BookingService", url = "${booking.service.url:http://localhost:2006}", configuration = FeignConfig.class)
 public interface BookingClient {
 
 	@GetMapping("/booking/displaybyuser")

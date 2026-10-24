@@ -19,6 +19,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.klef.sdp.dto.BookingRequest;
 import com.klef.sdp.dto.BookingResponse;
+import com.klef.sdp.dto.EventRequest;
 import com.klef.sdp.dto.EventResponse;
 import com.klef.sdp.dto.LoginRequest;
 import com.klef.sdp.dto.UserRequest;
@@ -77,6 +78,8 @@ public class UserController {
 		return ResponseEntity.ok(response);
 	}
 
+	// ==================== Event Management Endpoints ====================
+
 	@PreAuthorize("hasAnyRole('ADMIN','EVENT_MANAGER','MANAGER','USER')")
 	@GetMapping("/allevents")
 	public ResponseEntity<List<EventResponse>> displayAllEvents() {
@@ -84,7 +87,37 @@ public class UserController {
 		return ResponseEntity.ok(events);
 	}
 
-	// ----------------- Booking Management Endpoints -----------------
+	@PreAuthorize("hasAnyRole('ADMIN','EVENT_MANAGER','MANAGER','USER')")
+	@GetMapping("/event/{id}")
+	public ResponseEntity<EventResponse> getEventById(@PathVariable Long id) {
+		return ResponseEntity.ok(service.getEventById(id));
+	}
+
+	@PreAuthorize("hasAnyRole('ADMIN','EVENT_MANAGER','MANAGER','USER')")
+	@GetMapping("/event/category/{category}")
+	public ResponseEntity<List<EventResponse>> getEventsByCategory(@PathVariable String category) {
+		return ResponseEntity.ok(service.getEventsByCategory(category));
+	}
+
+	@PreAuthorize("hasAnyRole('ADMIN','EVENT_MANAGER')")
+	@PostMapping("/addevent")
+	public ResponseEntity<EventResponse> saveEvent(@Valid @RequestBody EventRequest request) {
+		return new ResponseEntity<>(service.saveEvent(request), HttpStatus.CREATED);
+	}
+
+	@PreAuthorize("hasAnyRole('ADMIN','EVENT_MANAGER')")
+	@PutMapping("/updateevent/{id}")
+	public ResponseEntity<EventResponse> updateEvent(@PathVariable Long id, @Valid @RequestBody EventRequest request) {
+		return ResponseEntity.ok(service.updateEvent(id, request));
+	}
+
+	@PreAuthorize("hasAnyRole('ADMIN','EVENT_MANAGER')")
+	@DeleteMapping("/deleteevent/{id}")
+	public ResponseEntity<String> deleteEvent(@PathVariable Long id) {
+		return ResponseEntity.ok(service.deleteEvent(id));
+	}
+
+	// ==================== Booking Management Endpoints ====================
 
 	@PreAuthorize("hasAnyRole('ADMIN','USER','EVENT_MANAGER','MANAGER')")
 	@GetMapping("/mybookings/{userId}")

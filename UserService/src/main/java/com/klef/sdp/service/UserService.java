@@ -5,6 +5,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 
 import com.klef.sdp.dto.BookingRequest;
 import com.klef.sdp.dto.BookingResponse;
+import com.klef.sdp.dto.EventRequest;
 import com.klef.sdp.dto.EventResponse;
 import com.klef.sdp.dto.LoginRequest;
 import com.klef.sdp.dto.UserRequest;
@@ -17,10 +18,17 @@ public interface UserService {
 	UserResponse updateUser(Long id, UserRequest request);
 	void deleteUser(Long id);
 	UserResponse userLogin(LoginRequest request);
-	List<EventResponse> displayAllEvents();
 	UserDetails loadUserByUsername(String username);
 
-	// Booking operations for User & Admin
+	// Event management via EventClient
+	List<EventResponse> displayAllEvents();
+	EventResponse getEventById(Long id);
+	List<EventResponse> getEventsByCategory(String category);
+	EventResponse saveEvent(EventRequest request);
+	EventResponse updateEvent(Long id, EventRequest request);
+	String deleteEvent(Long id);
+
+	// Booking management via BookingClient
 	List<BookingResponse> getBookingsByUserId(Long userId);
 	BookingResponse getBookingById(Long id);
 	List<BookingResponse> getAllBookings();
