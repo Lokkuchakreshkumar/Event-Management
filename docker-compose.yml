@@ -48,6 +48,7 @@ services:
       SPRING_DATASOURCE_PASSWORD: docker
       EUREKA_SERVER_URL: http://eureka-server:8761/eureka/
       EUREKA_INSTANCE_HOSTNAME: user-service
+      EUREKA_STATUS_PAGE_URL: http://35.153.206.85:2005/actuator/info
     depends_on:
       eureka-server:
         condition: service_started
@@ -71,6 +72,7 @@ services:
       SPRING_DATASOURCE_PASSWORD: docker
       EUREKA_SERVER_URL: http://eureka-server:8761/eureka/
       EUREKA_INSTANCE_HOSTNAME: booking-service
+      EUREKA_STATUS_PAGE_URL: http://35.153.206.85:2006/actuator/info
     depends_on:
       eureka-server:
         condition: service_started
@@ -94,6 +96,7 @@ services:
       SPRING_DATASOURCE_PASSWORD: docker
       EUREKA_SERVER_URL: http://eureka-server:8761/eureka/
       EUREKA_INSTANCE_HOSTNAME: event-service
+      EUREKA_STATUS_PAGE_URL: http://35.153.206.85:2007/actuator/info
     depends_on:
       eureka-server:
         condition: service_started
@@ -117,6 +120,7 @@ services:
       SPRING_DATASOURCE_PASSWORD: docker
       EUREKA_SERVER_URL: http://eureka-server:8761/eureka/
       EUREKA_INSTANCE_HOSTNAME: payment-service
+      EUREKA_STATUS_PAGE_URL: http://35.153.206.85:2009/actuator/info
     depends_on:
       eureka-server:
         condition: service_started
@@ -137,6 +141,7 @@ services:
     environment:
       EUREKA_SERVER_URL: http://eureka-server:8761/eureka/
       EUREKA_INSTANCE_HOSTNAME: api-gateway
+      EUREKA_STATUS_PAGE_URL: http://35.153.206.85:8000/actuator/info
     depends_on:
       - eureka-server
       - user-service
