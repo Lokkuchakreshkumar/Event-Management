@@ -6,7 +6,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import com.klef.sdp.configuration.FeignConfig;
 import com.klef.sdp.dto.UserResponse;
 
-@FeignClient(name = "UserService", url = "${user.service.url:http://localhost:2005}", configuration = FeignConfig.class)
+@FeignClient(name = "user-service", configuration = FeignConfig.class)
 public interface UserClient {
 	@GetMapping("/user/authorize/user")
 	UserResponse authorizeUser();

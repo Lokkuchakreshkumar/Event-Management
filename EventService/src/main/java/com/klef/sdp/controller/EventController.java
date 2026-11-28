@@ -3,6 +3,7 @@ package com.klef.sdp.controller;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
@@ -30,9 +31,17 @@ public class EventController {
 	@Autowired
 	private EventService service;
 
+	@Value("${server.port}")
+	private String port;
+
 	@GetMapping({"", "/"})
 	public String home() {
 		return "Event Service Project";
+	}
+
+	@GetMapping("/instance")
+	public String instance() {
+		return "Event Service instance running on port: " + port;
 	}
 
 	@PostMapping("/add")
@@ -42,6 +51,7 @@ public class EventController {
 
 	@GetMapping("displayall")
 	public ResponseEntity<List<EventResponse>> getAllEvents() {
+		System.out.println("Event Service instance running on port: " + port);
 		return ResponseEntity.ok(service.getAllEvents());
 	}
 
