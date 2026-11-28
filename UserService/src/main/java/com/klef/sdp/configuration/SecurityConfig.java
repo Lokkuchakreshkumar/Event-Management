@@ -32,10 +32,13 @@ public class SecurityConfig {
 			.sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
 			.authorizeHttpRequests(auth -> auth
 				.requestMatchers(
+					"/user",
 					"/user/",
 					"/user/test",
 					"/user/login",
 					"/user/add",
+					"/user/allevents",
+					"/user/event/**",
 					"/swagger-ui/**",
 					"/v3/api-docs/**",
 					"/actuator/**"

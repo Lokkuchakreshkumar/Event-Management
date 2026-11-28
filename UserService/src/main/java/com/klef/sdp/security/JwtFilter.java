@@ -30,14 +30,20 @@ public class JwtFilter extends OncePerRequestFilter {
 	protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain chain)
 			throws ServletException, IOException {
 
+		String requestURI = request.getRequestURI();
 		String path = request.getServletPath();
 
-		boolean isPublicEndpoint = path.equals("/user/")
-				|| path.equals("/user/login")
-				|| path.equals("/user/add")
-				|| path.startsWith("/swagger-ui")
-				|| path.startsWith("/v3/api-docs")
-				|| path.startsWith("/actuator");
+		boolean isPublicEndpoint = requestURI.endsWith("/user/")
+				|| requestURI.endsWith("/user")
+				|| requestURI.endsWith("/user/test")
+				|| requestURI.endsWith("/user/login")
+				|| requestURI.endsWith("/user/add")
+				|| requestURI.contains("/user/allevents")
+				|| requestURI.contains("/user/event")
+				|| requestURI.contains("/swagger-ui")
+				|| requestURI.contains("/v3/api-docs")
+				|| requestURI.contains("/actuator")
+				|| (path != null && (path.equals("/user/") || path.equals("/user") || path.equals("/user/login") || path.equals("/user/add") || path.equals("/user/test") || path.startsWith("/user/allevents") || path.startsWith("/user/event")));
 
 		if (isPublicEndpoint) {
 			chain.doFilter(request, response);

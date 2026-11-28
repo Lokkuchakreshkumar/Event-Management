@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -35,6 +36,7 @@ public class EventController {
 		return "Event Service Project";
 	}
 
+	@PreAuthorize("hasAnyRole('ADMIN','EVENT_MANAGER')")
 	@PostMapping("/add")
 	public ResponseEntity<EventResponse> saveEvent(@Valid @RequestBody EventRequest request) {
 		return new ResponseEntity<>(service.saveEvent(request), HttpStatus.CREATED);
@@ -55,23 +57,27 @@ public class EventController {
 		return ResponseEntity.ok(service.getEventsByCategory(category));
 	}
 
+	@PreAuthorize("hasAnyRole('ADMIN','EVENT_MANAGER')")
 	@PutMapping("update/{id}")
 	public ResponseEntity<EventResponse> updateEvent(@PathVariable Long id, @Valid @RequestBody EventRequest request) {
 		return ResponseEntity.ok(service.updateEvent(id, request));
 	}
 
+	@PreAuthorize("hasAnyRole('ADMIN','EVENT_MANAGER')")
 	@DeleteMapping("delete/{id}")
 	public ResponseEntity<String> deleteEvent(@PathVariable Long id) {
 		service.deleteEvent(id);
 		return ResponseEntity.ok("Event deleted successfully.");
 	}
 
-	// book seats
+	// book seats (Protected - Requires Authenticated User/Admin)
+	@PreAuthorize("hasAnyRole('ADMIN','USER','EVENT_MANAGER','MANAGER')")
 	@PutMapping("book-seats/{id}")
 	public ResponseEntity<EventResponse> bookSeats(@PathVariable Long id, @RequestParam int count) {
 		return ResponseEntity.ok(service.bookSeats(id, count));
 	}
 
+	@PreAuthorize("hasAnyRole('ADMIN','USER','EVENT_MANAGER','MANAGER')")
 	@PutMapping("book-seats/{id}/{count}")
 	public ResponseEntity<EventResponse> bookSeatsByPath(@PathVariable Long id, @PathVariable int count) {
 		return ResponseEntity.ok(service.bookSeats(id, count));

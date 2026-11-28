@@ -40,6 +40,36 @@ public class GlobalExceptionHandler {
 		return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
 	}
 
+	@ExceptionHandler(org.springframework.security.access.AccessDeniedException.class)
+	public ResponseEntity<Map<String, Object>> handleAccessDeniedException(org.springframework.security.access.AccessDeniedException e) {
+		Map<String, Object> response = new HashMap<>();
+		response.put("timestamp", LocalDateTime.now());
+		response.put("status", HttpStatus.FORBIDDEN.value());
+		response.put("error", "Forbidden");
+		response.put("message", "Access Denied: You do not have permission to perform this action.");
+		return new ResponseEntity<>(response, HttpStatus.FORBIDDEN);
+	}
+
+	@ExceptionHandler(feign.FeignException.Unauthorized.class)
+	public ResponseEntity<Map<String, Object>> handleFeignUnauthorized(feign.FeignException.Unauthorized ex) {
+		Map<String, Object> response = new HashMap<>();
+		response.put("timestamp", LocalDateTime.now());
+		response.put("status", HttpStatus.UNAUTHORIZED.value());
+		response.put("error", "Unauthorized");
+		response.put("message", "Authorization header is missing or invalid. Please provide a valid Bearer token.");
+		return new ResponseEntity<>(response, HttpStatus.UNAUTHORIZED);
+	}
+
+	@ExceptionHandler(feign.FeignException.Forbidden.class)
+	public ResponseEntity<Map<String, Object>> handleFeignForbidden(feign.FeignException.Forbidden ex) {
+		Map<String, Object> response = new HashMap<>();
+		response.put("timestamp", LocalDateTime.now());
+		response.put("status", HttpStatus.FORBIDDEN.value());
+		response.put("error", "Forbidden");
+		response.put("message", "Access Denied: You do not have permission to perform this action.");
+		return new ResponseEntity<>(response, HttpStatus.FORBIDDEN);
+	}
+
 	@ExceptionHandler(Exception.class)
 	public ResponseEntity<Map<String, Object>> handleException(Exception ex) {
 		Map<String, Object> response = new HashMap<>();

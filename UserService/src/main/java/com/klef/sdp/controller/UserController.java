@@ -78,22 +78,19 @@ public class UserController {
 		return ResponseEntity.ok(response);
 	}
 
-	// Event endpoints
+	// Event endpoints (Public browsing for visitors)
 
-	@PreAuthorize("hasAnyRole('ADMIN','EVENT_MANAGER','MANAGER','USER')")
 	@GetMapping("/allevents")
 	public ResponseEntity<List<EventResponse>> displayAllEvents() {
 		List<EventResponse> events = service.displayAllEvents();
 		return ResponseEntity.ok(events);
 	}
 
-	@PreAuthorize("hasAnyRole('ADMIN','EVENT_MANAGER','MANAGER','USER')")
 	@GetMapping("/event/{id}")
 	public ResponseEntity<EventResponse> getEventById(@PathVariable Long id) {
 		return ResponseEntity.ok(service.getEventById(id));
 	}
 
-	@PreAuthorize("hasAnyRole('ADMIN','EVENT_MANAGER','MANAGER','USER')")
 	@GetMapping("/event/category/{category}")
 	public ResponseEntity<List<EventResponse>> getEventsByCategory(@PathVariable String category) {
 		return ResponseEntity.ok(service.getEventsByCategory(category));
