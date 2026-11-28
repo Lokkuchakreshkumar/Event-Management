@@ -154,13 +154,13 @@ public class UserController {
 		return ResponseEntity.ok(service.getAllBookings());
 	}
 
-	@PreAuthorize("hasAnyRole('ADMIN','USER')")
+	@PreAuthorize("hasAnyRole('ADMIN','USER','EVENT_MANAGER','MANAGER')")
 	@PutMapping("/updatebooking/{id}")
 	public ResponseEntity<BookingResponse> updateBooking(@PathVariable Long id, @Valid @RequestBody BookingRequest request) {
 		return ResponseEntity.ok(service.updateBooking(id, request));
 	}
 
-	@PreAuthorize("hasAnyRole('ADMIN','USER')")
+	@PreAuthorize("hasAnyRole('ADMIN','USER','EVENT_MANAGER','MANAGER')")
 	@PutMapping("/cancelbooking/{id}")
 	public ResponseEntity<String> cancelBooking(@PathVariable Long id) {
 		return ResponseEntity.ok(service.cancelBooking(id));

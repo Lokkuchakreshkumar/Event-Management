@@ -29,9 +29,10 @@ public class EventServiceImpl implements EventService {
 			throw new IllegalArgumentException("User not found with id: " + request.getEventManagerId());
 		}
 		String role = manager.getRole() != null ? manager.getRole().trim().toUpperCase() : "";
-		if (!role.equals("EVENT_MANAGER") && !role.equals("ROLE_EVENT_MANAGER")) {
+		if (!role.equals("EVENT_MANAGER") && !role.equals("ROLE_EVENT_MANAGER")
+				&& !role.equals("ADMIN") && !role.equals("ROLE_ADMIN")) {
 			throw new IllegalArgumentException("Action denied: User ID " + request.getEventManagerId()
-					+ " does not have the EVENT_MANAGER role (current role: " + manager.getRole() + ").");
+					+ " does not have the EVENT_MANAGER or ADMIN role (current role: " + manager.getRole() + ").");
 		}
 
 		String displayDate = (request.getDate() != null && !request.getDate().isBlank())
@@ -99,9 +100,10 @@ public class EventServiceImpl implements EventService {
 				throw new IllegalArgumentException("User not found with id: " + request.getEventManagerId());
 			}
 			String role = manager.getRole() != null ? manager.getRole().trim().toUpperCase() : "";
-			if (!role.equals("EVENT_MANAGER") && !role.equals("ROLE_EVENT_MANAGER")) {
+			if (!role.equals("EVENT_MANAGER") && !role.equals("ROLE_EVENT_MANAGER")
+					&& !role.equals("ADMIN") && !role.equals("ROLE_ADMIN")) {
 				throw new IllegalArgumentException("Action denied: User ID " + request.getEventManagerId()
-						+ " does not have the EVENT_MANAGER role.");
+						+ " does not have the EVENT_MANAGER or ADMIN role.");
 			}
 			event.setEventManagerId(request.getEventManagerId());
 		}

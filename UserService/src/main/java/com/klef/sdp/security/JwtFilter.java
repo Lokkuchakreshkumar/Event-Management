@@ -33,17 +33,17 @@ public class JwtFilter extends OncePerRequestFilter {
 		String requestURI = request.getRequestURI();
 		String path = request.getServletPath();
 
-		boolean isPublicEndpoint = requestURI.endsWith("/user/")
-				|| requestURI.endsWith("/user")
-				|| requestURI.endsWith("/user/test")
-				|| requestURI.endsWith("/user/login")
-				|| requestURI.endsWith("/user/add")
-				|| requestURI.contains("/user/allevents")
-				|| requestURI.contains("/user/event")
+		boolean isPublicEndpoint = requestURI.equals("/user/")
+				|| requestURI.equals("/user")
+				|| requestURI.equals("/user/test")
+				|| requestURI.equals("/user/login")
+				|| requestURI.equals("/user/add")
+				|| requestURI.equals("/user/allevents")
+				|| requestURI.startsWith("/user/event/")
 				|| requestURI.contains("/swagger-ui")
 				|| requestURI.contains("/v3/api-docs")
 				|| requestURI.contains("/actuator")
-				|| (path != null && (path.equals("/user/") || path.equals("/user") || path.equals("/user/login") || path.equals("/user/add") || path.equals("/user/test") || path.startsWith("/user/allevents") || path.startsWith("/user/event")));
+				|| (path != null && (path.equals("/user/") || path.equals("/user") || path.equals("/user/login") || path.equals("/user/add") || path.equals("/user/test") || path.equals("/user/allevents") || path.startsWith("/user/event/")));
 
 		if (isPublicEndpoint) {
 			chain.doFilter(request, response);
