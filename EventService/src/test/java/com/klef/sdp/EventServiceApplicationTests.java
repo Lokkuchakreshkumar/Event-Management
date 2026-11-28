@@ -1,4 +1,4 @@
-package com.klef.sdb;
+package com.klef.sdp;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

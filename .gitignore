@@ -4,3 +4,5 @@ target/
 *.class
 probe.txt
 *.zip
+.vscode/
+*.log
