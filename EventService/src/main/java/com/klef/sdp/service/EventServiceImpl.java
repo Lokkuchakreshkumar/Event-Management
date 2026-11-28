@@ -23,6 +23,7 @@ public class EventServiceImpl implements EventService {
 
 	@Override
 	public EventResponse saveEvent(EventRequest request) {
+		userClient.authorizeEventManager();
 		UserResponse manager = userClient.getUserById(request.getEventManagerId());
 		if (manager == null) {
 			throw new IllegalArgumentException("User not found with id: " + request.getEventManagerId());
@@ -88,6 +89,7 @@ public class EventServiceImpl implements EventService {
 
 	@Override
 	public EventResponse updateEvent(Long id, EventRequest request) {
+		userClient.authorizeEventManager();
 		Event event = repository.findById(id)
 				.orElseThrow(() -> new ResourceNotFoundException("Event not found with id : " + id));
 
@@ -134,6 +136,7 @@ public class EventServiceImpl implements EventService {
 
 	@Override
 	public void deleteEvent(Long id) {
+		userClient.authorizeEventManager();
 		Event event = repository.findById(id)
 				.orElseThrow(() -> new ResourceNotFoundException("Event not found with id : " + id));
 		repository.delete(event);
@@ -141,6 +144,7 @@ public class EventServiceImpl implements EventService {
 
 	@Override
 	public EventResponse bookSeats(Long id, int count) {
+		userClient.authorizeUser();
 		if (count <= 0) {
 			throw new IllegalArgumentException("Requested seat count must be positive.");
 		}

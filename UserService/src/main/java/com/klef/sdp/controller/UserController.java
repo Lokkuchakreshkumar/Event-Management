@@ -78,6 +78,26 @@ public class UserController {
 		return ResponseEntity.ok(response);
 	}
 
+	// Central authorization endpoints invoked by sibling services via Feign RequestInterceptor
+
+	@PreAuthorize("hasAnyRole('ADMIN','USER','EVENT_MANAGER','MANAGER')")
+	@GetMapping("/authorize/user")
+	public ResponseEntity<UserResponse> authorizeUser() {
+		return ResponseEntity.ok(service.getCurrentUser());
+	}
+
+	@PreAuthorize("hasAnyRole('ADMIN','EVENT_MANAGER')")
+	@GetMapping("/authorize/event-manager")
+	public ResponseEntity<UserResponse> authorizeEventManager() {
+		return ResponseEntity.ok(service.getCurrentUser());
+	}
+
+	@PreAuthorize("hasRole('ADMIN')")
+	@GetMapping("/authorize/admin")
+	public ResponseEntity<UserResponse> authorizeAdmin() {
+		return ResponseEntity.ok(service.getCurrentUser());
+	}
+
 	// Event endpoints (Public browsing for visitors)
 
 	@GetMapping("/allevents")

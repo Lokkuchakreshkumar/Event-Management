@@ -11,4 +11,10 @@ import com.klef.sdp.dto.UserResponse;
 public interface UserClient {
 	@GetMapping("/user/display/{id}")
 	UserResponse getUserById(@PathVariable("id") Long id);
+
+	@GetMapping("/user/authorize/user")
+	UserResponse authorizeUser();
+
+	@GetMapping("/user/authorize/admin")
+	UserResponse authorizeAdmin();
 }

@@ -19,6 +19,7 @@ public interface UserService {
 	void deleteUser(Long id);
 	UserResponse userLogin(LoginRequest request);
 	UserDetails loadUserByUsername(String username);
+	UserResponse getCurrentUser();
 
 	// event methods
 	List<EventResponse> displayAllEvents();

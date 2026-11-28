@@ -56,4 +56,18 @@ public class GlobalExceptionHandler {
 		response.put("message", e.getMessage());
 		return new ResponseEntity<>(response, HttpStatus.UNAUTHORIZED);
 	}
+
+	@ExceptionHandler(feign.FeignException.class)
+	public ResponseEntity<Map<String, Object>> handleFeignException(feign.FeignException ex) {
+		HttpStatus status = HttpStatus.resolve(ex.status());
+		if (status == null) {
+			status = HttpStatus.INTERNAL_SERVER_ERROR;
+		}
+		Map<String, Object> response = new HashMap<>();
+		response.put("timestamp", LocalDateTime.now());
+		response.put("status", status.value());
+		response.put("error", status.getReasonPhrase());
+		response.put("message", ex.getMessage());
+		return new ResponseEntity<>(response, status);
+	}
 }

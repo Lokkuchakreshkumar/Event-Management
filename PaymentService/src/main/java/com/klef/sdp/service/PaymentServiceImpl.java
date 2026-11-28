@@ -11,6 +11,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.klef.sdp.client.BookingClient;
+import com.klef.sdp.client.UserClient;
 import com.klef.sdp.dto.BookingResponse;
 import com.klef.sdp.dto.PaymentRequest;
 import com.klef.sdp.dto.PaymentResponse;
@@ -27,9 +28,14 @@ public class PaymentServiceImpl implements PaymentService {
 	@Autowired
 	private BookingClient bookingClient;
 
+	@Autowired
+	private UserClient userClient;
+
 	@Override
 	@Transactional
 	public PaymentResponse processPayment(PaymentRequest request) {
+		userClient.authorizeUser();
+
 		// check if already paid
 		Optional<Payment> existing = repository.findByBookingId(request.getBookingId());
 		if (existing.isPresent() && "SUCCESS".equalsIgnoreCase(existing.get().getStatus())) {
@@ -74,6 +80,7 @@ public class PaymentServiceImpl implements PaymentService {
 
 	@Override
 	public PaymentResponse getPaymentById(Long id) {
+		userClient.authorizeUser();
 		Payment payment = repository.findById(id)
 				.orElseThrow(() -> new ResourceNotFoundException("Payment not found with id: " + id));
 		return mapToResponse(payment);
@@ -81,6 +88,7 @@ public class PaymentServiceImpl implements PaymentService {
 
 	@Override
 	public PaymentResponse getPaymentByBookingId(Long bookingId) {
+		userClient.authorizeUser();
 		Payment payment = repository.findByBookingId(bookingId)
 				.orElseThrow(() -> new ResourceNotFoundException("Payment not found for booking id: " + bookingId));
 		return mapToResponse(payment);
@@ -88,6 +96,7 @@ public class PaymentServiceImpl implements PaymentService {
 
 	@Override
 	public List<PaymentResponse> getPaymentsByUserId(Long userId) {
+		userClient.authorizeUser();
 		return repository.findByUserId(userId)
 				.stream()
 				.map(this::mapToResponse)
@@ -96,6 +105,7 @@ public class PaymentServiceImpl implements PaymentService {
 
 	@Override
 	public List<PaymentResponse> getAllPayments() {
+		userClient.authorizeAdmin();
 		return repository.findAll()
 				.stream()
 				.map(this::mapToResponse)

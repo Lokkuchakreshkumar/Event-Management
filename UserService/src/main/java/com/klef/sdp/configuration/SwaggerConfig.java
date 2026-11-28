@@ -9,8 +9,10 @@ import io.swagger.v3.oas.models.Components;
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.info.Contact;
 import io.swagger.v3.oas.models.info.Info;
+import io.swagger.v3.oas.models.info.License;
 import io.swagger.v3.oas.models.security.SecurityRequirement;
 import io.swagger.v3.oas.models.security.SecurityScheme;
+import io.swagger.v3.oas.models.servers.Server;
 
 @Configuration
 public class SwaggerConfig {
@@ -27,15 +29,27 @@ public class SwaggerConfig {
 		SecurityRequirement securityRequirement = new SecurityRequirement()
 				.addList("bearerAuth");
 
+		Server directServer = new Server()
+				.url("http://localhost:2005")
+				.description("Direct User Service URL");
+
+		Server gatewayServer = new Server()
+				.url("http://localhost:8000")
+				.description("API Gateway URL");
+
 		return new OpenAPI()
+				.servers(List.of(directServer, gatewayServer))
 				.components(new Components().addSecuritySchemes("bearerAuth", securityScheme))
 				.security(List.of(securityRequirement))
 				.info(new Info()
 						.title("User Service API")
-						.version("1.0")
-						.description("REST API Documentation")
+						.version("2.0.0")
+						.description("User Management, Authentication, and Role-Based Authorization API Documentation")
 						.contact(new Contact()
-								.name("KLUniversity")
-								.email("user@example.com")));
+								.name("Dheeraj - KL University")
+								.email("dheeraj@klu.in"))
+						.license(new License()
+								.name("Apache 2.0")
+								.url("https://www.apache.org/licenses/LICENSE-2.0")));
 	}
 }
