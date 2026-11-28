@@ -2,6 +2,7 @@ package com.klef.sdp.service;
 
 import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -170,6 +171,16 @@ public class UserServiceImpl implements UserService {
 	@Override
 	public List<EventResponse> getEventsByCategory(String category) {
 		return eventClient.getEventsByCategory(category);
+	}
+
+	@Override
+	public Map<String, Long> getEventCountByCategory() {
+		return eventClient.getEventCountByCategory();
+	}
+
+	@Override
+	public long getEventCountForCategory(String category) {
+		return eventClient.getEventCountForCategory(category);
 	}
 
 	@Override

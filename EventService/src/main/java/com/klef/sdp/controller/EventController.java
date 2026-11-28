@@ -1,6 +1,7 @@
 package com.klef.sdp.controller;
 
 import java.util.List;
+import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -63,6 +64,16 @@ public class EventController {
 	@GetMapping("displaybycategory/{category}")
 	public ResponseEntity<List<EventResponse>> getEventsByCategory(@PathVariable String category) {
 		return ResponseEntity.ok(service.getEventsByCategory(category));
+	}
+
+	@GetMapping("countbycategory")
+	public ResponseEntity<Map<String, Long>> getEventCountByCategory() {
+		return ResponseEntity.ok(service.getEventCountByCategory());
+	}
+
+	@GetMapping("countbycategory/{category}")
+	public ResponseEntity<Long> getEventCountForCategory(@PathVariable String category) {
+		return ResponseEntity.ok(service.getEventCountForCategory(category));
 	}
 
 	@PutMapping("update/{id}")

@@ -29,16 +29,12 @@ public class SwaggerConfig {
 		SecurityRequirement securityRequirement = new SecurityRequirement()
 				.addList("bearerAuth");
 
-		Server directServer = new Server()
-				.url("http://localhost:2007")
-				.description("Direct Event Service URL");
-
-		Server gatewayServer = new Server()
-				.url("http://localhost:8000")
-				.description("API Gateway URL");
+		Server currentServer = new Server()
+				.url("/")
+				.description("Current Server (Gateway / EC2 / Local)");
 
 		return new OpenAPI()
-				.servers(List.of(directServer, gatewayServer))
+				.servers(List.of(currentServer))
 				.components(new Components().addSecuritySchemes("bearerAuth", securityScheme))
 				.security(List.of(securityRequirement))
 				.info(new Info()

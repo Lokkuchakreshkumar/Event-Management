@@ -1,6 +1,7 @@
 package com.klef.sdp.service;
 
 import java.util.List;
+import java.util.Map;
 import org.springframework.security.core.userdetails.UserDetails;
 
 import com.klef.sdp.dto.BookingRequest;
@@ -24,6 +25,8 @@ public interface UserService {
 	List<EventResponse> displayAllEvents();
 	EventResponse getEventById(Long id);
 	List<EventResponse> getEventsByCategory(String category);
+	Map<String, Long> getEventCountByCategory();
+	long getEventCountForCategory(String category);
 	EventResponse saveEvent(EventRequest request);
 	EventResponse updateEvent(Long id, EventRequest request);
 	String deleteEvent(Long id);

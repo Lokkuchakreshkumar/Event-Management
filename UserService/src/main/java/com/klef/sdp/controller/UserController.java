@@ -1,6 +1,7 @@
 package com.klef.sdp.controller;
 
 import java.util.List;
+import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -94,6 +95,16 @@ public class UserController {
 	@GetMapping("/event/category/{category}")
 	public ResponseEntity<List<EventResponse>> getEventsByCategory(@PathVariable String category) {
 		return ResponseEntity.ok(service.getEventsByCategory(category));
+	}
+
+	@GetMapping("/event/countbycategory")
+	public ResponseEntity<Map<String, Long>> getEventCountByCategory() {
+		return ResponseEntity.ok(service.getEventCountByCategory());
+	}
+
+	@GetMapping("/event/countbycategory/{category}")
+	public ResponseEntity<Long> getEventCountForCategory(@PathVariable String category) {
+		return ResponseEntity.ok(service.getEventCountForCategory(category));
 	}
 
 	@PreAuthorize("hasAnyRole('ADMIN','EVENT_MANAGER')")

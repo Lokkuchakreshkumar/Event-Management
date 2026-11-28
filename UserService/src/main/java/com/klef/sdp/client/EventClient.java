@@ -1,6 +1,7 @@
 package com.klef.sdp.client;
 
 import java.util.List;
+import java.util.Map;
 
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -26,6 +27,12 @@ public interface EventClient {
 
 	@GetMapping("/event/displaybycategory/{category}")
 	List<EventResponse> getEventsByCategory(@PathVariable("category") String category);
+
+	@GetMapping("/event/countbycategory")
+	Map<String, Long> getEventCountByCategory();
+
+	@GetMapping("/event/countbycategory/{category}")
+	long getEventCountForCategory(@PathVariable("category") String category);
 
 	@PostMapping("/event/add")
 	EventResponse saveEvent(@RequestBody EventRequest request);

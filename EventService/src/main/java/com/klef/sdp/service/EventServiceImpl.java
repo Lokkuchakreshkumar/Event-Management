@@ -1,6 +1,8 @@
 package com.klef.sdp.service;
 
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -77,6 +79,22 @@ public class EventServiceImpl implements EventService {
 				.stream()
 				.map(this::mapToResponse)
 				.collect(Collectors.toList());
+	}
+
+	@Override
+	public Map<String, Long> getEventCountByCategory() {
+		Map<String, Long> counts = new LinkedHashMap<>();
+		for (Object[] row : repository.countEventsGroupByCategory()) {
+			String category = (String) row[0];
+			long count = ((Number) row[1]).longValue();
+			counts.put(category, count);
+		}
+		return counts;
+	}
+
+	@Override
+	public long getEventCountForCategory(String category) {
+		return repository.countByCategoryIgnoreCase(category);
 	}
 
 	@Override

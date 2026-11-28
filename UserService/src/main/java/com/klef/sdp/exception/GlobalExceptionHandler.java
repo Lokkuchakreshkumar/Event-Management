@@ -3,6 +3,7 @@ package com.klef.sdp.exception;
 import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.Map;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.FieldError;
@@ -30,13 +31,43 @@ public class GlobalExceptionHandler {
 		return new ResponseEntity<>(errors, HttpStatus.BAD_REQUEST);
 	}
 
-	@ExceptionHandler(Exception.class)
-	public ResponseEntity<Map<String, Object>> handleException(Exception ex) {
+	@ExceptionHandler(DataIntegrityViolationException.class)
+	public ResponseEntity<Map<String, Object>> handleDataIntegrityViolation(DataIntegrityViolationException ex) {
+		String detail = ex.getMostSpecificCause() != null && ex.getMostSpecificCause().getMessage() != null
+				? ex.getMostSpecificCause().getMessage().toLowerCase()
+				: "";
+		String message = "Duplicate entry: Email or contact is already registered.";
+		if (detail.contains("email")) {
+			message = "Email is already registered.";
+		} else if (detail.contains("contact")) {
+			message = "Contact number is already registered.";
+		}
 		Map<String, Object> response = new HashMap<>();
 		response.put("timestamp", LocalDateTime.now());
-		response.put("status", HttpStatus.INTERNAL_SERVER_ERROR.value());
+		response.put("status", HttpStatus.CONFLICT.value());
+		response.put("error", "Conflict");
+		response.put("message", message);
+		return new ResponseEntity<>(response, HttpStatus.CONFLICT);
+	}
+
+	@ExceptionHandler(IllegalArgumentException.class)
+	public ResponseEntity<Map<String, Object>> handleIllegalArgumentException(IllegalArgumentException ex) {
+		Map<String, Object> response = new HashMap<>();
+		response.put("timestamp", LocalDateTime.now());
+		response.put("status", HttpStatus.BAD_REQUEST.value());
+		response.put("error", "Bad Request");
 		response.put("message", ex.getMessage());
-		return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+		return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
+	}
+
+	@ExceptionHandler(IllegalStateException.class)
+	public ResponseEntity<Map<String, Object>> handleIllegalStateException(IllegalStateException ex) {
+		Map<String, Object> response = new HashMap<>();
+		response.put("timestamp", LocalDateTime.now());
+		response.put("status", HttpStatus.BAD_REQUEST.value());
+		response.put("error", "Bad Request");
+		response.put("message", ex.getMessage());
+		return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
 	}
 
 	@ExceptionHandler(org.springframework.security.access.AccessDeniedException.class)
@@ -69,5 +100,14 @@ public class GlobalExceptionHandler {
 		response.put("error", status.getReasonPhrase());
 		response.put("message", ex.getMessage());
 		return new ResponseEntity<>(response, status);
+	}
+
+	@ExceptionHandler(Exception.class)
+	public ResponseEntity<Map<String, Object>> handleException(Exception ex) {
+		Map<String, Object> response = new HashMap<>();
+		response.put("timestamp", LocalDateTime.now());
+		response.put("status", HttpStatus.INTERNAL_SERVER_ERROR.value());
+		response.put("message", ex.getMessage());
+		return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
 	}
 }
