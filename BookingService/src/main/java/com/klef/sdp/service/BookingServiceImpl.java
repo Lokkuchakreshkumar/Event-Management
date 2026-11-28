@@ -34,7 +34,6 @@ public class BookingServiceImpl implements BookingService {
 	// hold tickets for 10 minutes
 	@Override
 	public BookingResponse holdTickets(BookingRequest request) {
-		userClient.authorizeUser();
 
 		// validate user
 		UserResponse user = userClient.getUserById(request.getUserId());
@@ -71,7 +70,6 @@ public class BookingServiceImpl implements BookingService {
 	// confirm booking after payment
 	@Override
 	public BookingResponse confirmBooking(Long bookingId) {
-		userClient.authorizeUser();
 		Booking booking = repository.findById(bookingId)
 				.orElseThrow(() -> new ResourceNotFoundException("Booking not found with id: " + bookingId));
 
@@ -99,7 +97,6 @@ public class BookingServiceImpl implements BookingService {
 	// cancel booking and release seats
 	@Override
 	public void cancelHold(Long bookingId) {
-		userClient.authorizeUser();
 		Booking booking = repository.findById(bookingId)
 				.orElseThrow(() -> new ResourceNotFoundException("Booking not found with id: " + bookingId));
 
@@ -144,7 +141,6 @@ public class BookingServiceImpl implements BookingService {
 
 	@Override
 	public List<BookingResponse> getAllBookings() {
-		userClient.authorizeAdmin();
 		return repository.findAll()
 				.stream()
 				.map(this::mapToResponse)
@@ -153,7 +149,6 @@ public class BookingServiceImpl implements BookingService {
 
 	@Override
 	public BookingResponse getBookingById(Long id) {
-		userClient.authorizeUser();
 		Booking booking = repository.findById(id)
 				.orElseThrow(() -> new ResourceNotFoundException("Booking not found with id : " + id));
 		return mapToResponse(booking);
@@ -161,7 +156,6 @@ public class BookingServiceImpl implements BookingService {
 
 	@Override
 	public BookingResponse updateBooking(Long id, BookingRequest request) {
-		userClient.authorizeUser();
 		Booking booking = repository.findById(id)
 				.orElseThrow(() -> new ResourceNotFoundException("Booking not found with id : " + id));
 
@@ -187,7 +181,6 @@ public class BookingServiceImpl implements BookingService {
 
 	@Override
 	public void deleteBooking(Long id) {
-		userClient.authorizeAdmin();
 		Booking booking = repository.findById(id)
 				.orElseThrow(() -> new ResourceNotFoundException("Booking not found with id : " + id));
 
@@ -200,7 +193,6 @@ public class BookingServiceImpl implements BookingService {
 
 	@Override
 	public List<BookingResponse> getBookingsByUserId(Long userId) {
-		userClient.authorizeUser();
 		return repository.findByUserId(userId)
 				.stream()
 				.map(this::mapToResponse)

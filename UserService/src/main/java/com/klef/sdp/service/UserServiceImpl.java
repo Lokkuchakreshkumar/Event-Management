@@ -123,15 +123,6 @@ public class UserServiceImpl implements UserService {
 				.build();
 	}
 
-	@Override
-	public UserResponse getCurrentUser() {
-		String email = org.springframework.security.core.context.SecurityContextHolder
-				.getContext().getAuthentication().getName();
-		User user = repository.findByEmail(email)
-				.orElseThrow(() -> new ResourceNotFoundException("User not found with email : " + email));
-		return mapToResponse(user);
-	}
-
 	private UserResponse mapToResponse(User user) {
 		return UserResponse.builder()
 				.id(user.getId())
